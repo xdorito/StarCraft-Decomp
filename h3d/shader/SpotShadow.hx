@@ -1,0 +1,110 @@
+// Decompiled from hlbc https://github.com/Gui-Yom/hlbc best effort. Information Use Only
+
+class h3d.shader.$SpotShadow extends hl.Class {
+  var SRC: <none>;
+  var _SHADER: hxsl.SharedShader;
+  var _MODULE: <none>;
+
+  dynamic function __constructor__() {
+    this.poissonDiskVeryHigh__ = new hl.types.ArrayObj@45();
+    this.poissonDiskHigh__ = new hl.types.ArrayObj@45();
+    this.poissonDiskLow__ = new hl.types.ArrayObj@45();
+    this.shadowBias__ = 0;
+    this.shadowProj__ = new h3d.MatrixImpl@649();
+    this.shadowMapChannel__ = [unknown enum variant];
+    this.shadowRes__ = new h3d.VectorImpl@664(0, 0, 0);
+    this.pcfScale__ = 0;
+    this.pcfQuality__ = 0;
+    this.USE_PCF__ = false;
+    this.shadowPower__ = 0;
+    this.USE_ESM__ = false;
+    this.enable__ = false;
+    // __constructor__@3459
+    __constructor__(this);
+    // alloc_array@333
+    alloc_array([missing expr], 4)[0] = new h3d.Vector4Impl@323(-0.942, -0.399, 0, 1);
+    alloc_array([missing expr], 4)[1] = new h3d.Vector4Impl@323(0.945, -0.768, 0, 1);
+    alloc_array([missing expr], 4)[2] = new h3d.Vector4Impl@323(-0.094, -0.929, 0, 1);
+    alloc_array([missing expr], 4)[3] = new h3d.Vector4Impl@323(0.344, 0.293, 0, 1);
+    this.poissonDiskLow__ = new hl.types.ArrayObj@45();
+    alloc_array([missing expr], 4)[0] = new h3d.Vector4Impl@323(-0.326, -0.406, 0, 1);
+    alloc_array([missing expr], 4)[1] = new h3d.Vector4Impl@323(-0.84, -0.074, 0, 1);
+    alloc_array([missing expr], 4)[2] = new h3d.Vector4Impl@323(-0.696, 0.457, 0, 1);
+    alloc_array([missing expr], 4)[3] = new h3d.Vector4Impl@323(-0.203, 0.621, 0, 1);
+    alloc_array([missing expr], 4)[4] = new h3d.Vector4Impl@323(0.962, -0.195, 0, 1);
+    alloc_array([missing expr], 4)[5] = new h3d.Vector4Impl@323(0.473, -0.48, 0, 1);
+    alloc_array([missing expr], 4)[6] = new h3d.Vector4Impl@323(0.519, 0.767, 0, 1);
+    alloc_array([missing expr], 4)[7] = new h3d.Vector4Impl@323(0.185, -0.893, 0, 1);
+    alloc_array([missing expr], 4)[8] = new h3d.Vector4Impl@323(0.507, 0.064, 0, 1);
+    alloc_array([missing expr], 4)[9] = new h3d.Vector4Impl@323(0.896, 0.412, 0, 1);
+    alloc_array([missing expr], 4)[10] = new h3d.Vector4Impl@323(-0.322, -0.933, 0, 1);
+    alloc_array([missing expr], 4)[11] = new h3d.Vector4Impl@323(-0.792, -0.598, 0, 1);
+    this.poissonDiskHigh__ = new hl.types.ArrayObj@45();
+    alloc_array([missing expr], 4)[0] = new h3d.Vector4Impl@323(-0.613392, 0.617481, 0, 1);
+    alloc_array([missing expr], 4)[1] = new h3d.Vector4Impl@323(0.170019, -0.040254, 0, 1);
+    alloc_array([missing expr], 4)[2] = new h3d.Vector4Impl@323(-0.299417, 0.791925, 0, 1);
+    alloc_array([missing expr], 4)[3] = new h3d.Vector4Impl@323(0.64568, 0.49321, 0, 1);
+    alloc_array([missing expr], 4)[4] = new h3d.Vector4Impl@323(-0.651784, 0.717887, 0, 1);
+    alloc_array([missing expr], 4)[5] = new h3d.Vector4Impl@323(0.421003, 0.02707, 0, 1);
+    alloc_array([missing expr], 4)[6] = new h3d.Vector4Impl@323(-0.817194, -0.271096, 0, 1);
+    alloc_array([missing expr], 4)[7] = new h3d.Vector4Impl@323(-0.705374, -0.668203, 0, 1);
+    alloc_array([missing expr], 4)[8] = new h3d.Vector4Impl@323(0.97705, -0.108615, 0, 1);
+    alloc_array([missing expr], 4)[9] = new h3d.Vector4Impl@323(0.063326, 0.142369, 0, 1);
+    alloc_array([missing expr], 4)[10] = new h3d.Vector4Impl@323(0.203528, 0.214331, 0, 1);
+    alloc_array([missing expr], 4)[11] = new h3d.Vector4Impl@323(-0.667531, 0.32609, 0, 1);
+    alloc_array([missing expr], 4)[12] = new h3d.Vector4Impl@323(-0.098422, -0.295755, 0, 1);
+    alloc_array([missing expr], 4)[13] = new h3d.Vector4Impl@323(-0.885922, 0.215369, 0, 1);
+    alloc_array([missing expr], 4)[14] = new h3d.Vector4Impl@323(0.566637, 0.605213, 0, 1);
+    alloc_array([missing expr], 4)[15] = new h3d.Vector4Impl@323(0.039766, -0.3961, 0, 1);
+    alloc_array([missing expr], 4)[16] = new h3d.Vector4Impl@323(0.751946, 0.453352, 0, 1);
+    alloc_array([missing expr], 4)[17] = new h3d.Vector4Impl@323(0.078707, -0.715323, 0, 1);
+    alloc_array([missing expr], 4)[18] = new h3d.Vector4Impl@323(-0.075838, -0.529344, 0, 1);
+    alloc_array([missing expr], 4)[19] = new h3d.Vector4Impl@323(0.724479, -0.580798, 0, 1);
+    alloc_array([missing expr], 4)[20] = new h3d.Vector4Impl@323(0.222999, -0.215125, 0, 1);
+    alloc_array([missing expr], 4)[21] = new h3d.Vector4Impl@323(-0.467574, -0.405438, 0, 1);
+    alloc_array([missing expr], 4)[22] = new h3d.Vector4Impl@323(-0.248268, -0.814753, 0, 1);
+    alloc_array([missing expr], 4)[23] = new h3d.Vector4Impl@323(0.354411, -0.88757, 0, 1);
+    alloc_array([missing expr], 4)[24] = new h3d.Vector4Impl@323(0.175817, 0.382366, 0, 1);
+    alloc_array([missing expr], 4)[25] = new h3d.Vector4Impl@323(0.487472, -0.063082, 0, 1);
+    alloc_array([missing expr], 4)[26] = new h3d.Vector4Impl@323(-0.084078, 0.898312, 0, 1);
+    alloc_array([missing expr], 4)[27] = new h3d.Vector4Impl@323(0.488876, -0.783441, 0, 1);
+    alloc_array([missing expr], 4)[28] = new h3d.Vector4Impl@323(0.470016, 0.217933, 0, 1);
+    alloc_array([missing expr], 4)[29] = new h3d.Vector4Impl@323(-0.69689, -0.549791, 0, 1);
+    alloc_array([missing expr], 4)[30] = new h3d.Vector4Impl@323(-0.149693, 0.605762, 0, 1);
+    alloc_array([missing expr], 4)[31] = new h3d.Vector4Impl@323(0.034211, 0.97998, 0, 1);
+    alloc_array([missing expr], 4)[32] = new h3d.Vector4Impl@323(0.503098, -0.308878, 0, 1);
+    alloc_array([missing expr], 4)[33] = new h3d.Vector4Impl@323(-0.016205, -0.872921, 0, 1);
+    alloc_array([missing expr], 4)[34] = new h3d.Vector4Impl@323(0.385784, -0.393902, 0, 1);
+    alloc_array([missing expr], 4)[35] = new h3d.Vector4Impl@323(-0.146886, -0.859249, 0, 1);
+    alloc_array([missing expr], 4)[36] = new h3d.Vector4Impl@323(0.643361, 0.164098, 0, 1);
+    alloc_array([missing expr], 4)[37] = new h3d.Vector4Impl@323(0.634388, -0.049471, 0, 1);
+    alloc_array([missing expr], 4)[38] = new h3d.Vector4Impl@323(-0.688894, 0.007843, 0, 1);
+    alloc_array([missing expr], 4)[39] = new h3d.Vector4Impl@323(0.464034, -0.188818, 0, 1);
+    alloc_array([missing expr], 4)[40] = new h3d.Vector4Impl@323(-0.44084, 0.137486, 0, 1);
+    alloc_array([missing expr], 4)[41] = new h3d.Vector4Impl@323(0.364483, 0.511704, 0, 1);
+    alloc_array([missing expr], 4)[42] = new h3d.Vector4Impl@323(0.034028, 0.325968, 0, 1);
+    alloc_array([missing expr], 4)[43] = new h3d.Vector4Impl@323(0.099094, -0.308023, 0, 1);
+    alloc_array([missing expr], 4)[44] = new h3d.Vector4Impl@323(0.69396, -0.366253, 0, 1);
+    alloc_array([missing expr], 4)[45] = new h3d.Vector4Impl@323(0.678884, -0.204688, 0, 1);
+    alloc_array([missing expr], 4)[46] = new h3d.Vector4Impl@323(0.001801, 0.780328, 0, 1);
+    alloc_array([missing expr], 4)[47] = new h3d.Vector4Impl@323(0.145177, -0.898984, 0, 1);
+    alloc_array([missing expr], 4)[48] = new h3d.Vector4Impl@323(0.062655, -0.611866, 0, 1);
+    alloc_array([missing expr], 4)[49] = new h3d.Vector4Impl@323(0.315226, -0.604297, 0, 1);
+    alloc_array([missing expr], 4)[50] = new h3d.Vector4Impl@323(-0.780145, 0.486251, 0, 1);
+    alloc_array([missing expr], 4)[51] = new h3d.Vector4Impl@323(-0.371868, 0.882138, 0, 1);
+    alloc_array([missing expr], 4)[52] = new h3d.Vector4Impl@323(0.200476, 0.49443, 0, 1);
+    alloc_array([missing expr], 4)[53] = new h3d.Vector4Impl@323(-0.494552, -0.711051, 0, 1);
+    alloc_array([missing expr], 4)[54] = new h3d.Vector4Impl@323(0.612476, 0.705252, 0, 1);
+    alloc_array([missing expr], 4)[55] = new h3d.Vector4Impl@323(-0.578845, -0.768792, 0, 1);
+    alloc_array([missing expr], 4)[56] = new h3d.Vector4Impl@323(-0.772454, -0.090976, 0, 1);
+    alloc_array([missing expr], 4)[57] = new h3d.Vector4Impl@323(0.50444, 0.372295, 0, 1);
+    alloc_array([missing expr], 4)[58] = new h3d.Vector4Impl@323(0.155736, 0.065157, 0, 1);
+    alloc_array([missing expr], 4)[59] = new h3d.Vector4Impl@323(0.391522, 0.849605, 0, 1);
+    alloc_array([missing expr], 4)[60] = new h3d.Vector4Impl@323(-0.620106, -0.328104, 0, 1);
+    alloc_array([missing expr], 4)[61] = new h3d.Vector4Impl@323(0.789239, -0.419965, 0, 1);
+    alloc_array([missing expr], 4)[62] = new h3d.Vector4Impl@323(-0.545396, 0.538133, 0, 1);
+    alloc_array([missing expr], 4)[63] = new h3d.Vector4Impl@323(-0.178564, -0.596057, 0, 1);
+    this.poissonDiskVeryHigh__ = new hl.types.ArrayObj@45();
+  }
+}
+
